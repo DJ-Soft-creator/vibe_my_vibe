@@ -1,9 +1,11 @@
-<!-- vmv 0.0.4 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.5 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
 > Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
+>
+> **vmv ist ein Transitions-Konzept:** Menschen, die bisher nichts mit Entwicklung zu tun hatten, können mit KI entwickeln. Die entstandenen Projekte sollen sicher sein — und so gebaut, dass sie sowohl für Menschen als auch für KIs selbst gut und einfach verständlich bleiben.
 
-**Status:** Konzeptversion **0.0.4** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.5** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -38,10 +40,13 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
 - Abarbeitete, zeitgebundene Dinge. Jeder Eintrag mit Begründung („Warum archiviert: …").
 - Laufend gültige Verträge bleiben in `docs/`. Das Archiv ist **nie** aktuelle Anweisung.
 
-### Optionale Phasen-Ordner (nur wenn projetojectif)
+### Optionale Projekt Phasen inkl. ihrer Ordner
 - `PLAN/` — Anforderung, Konzept
 - `DO/` — Entwicklung, Betriebsübergabe
 - `ACT/` — Betrieb, Regel-Tasks (Security-Inspection, Tech-Debt-Tracking)
+
+### `sub/` — Startzone für Subprojekte
+- Optionales, **leeres** Unterverzeichnis als Brutstätte für neue vmv-Projekte (siehe §8). Wird erst angelegt, wenn Subprojekte erwartet werden; enthält nie Projektinhalte.
 
 ---
 
@@ -129,3 +134,28 @@ Das Meta-Konzept bleibt generisch; Projekttypen erhalten eigene Ausprägungen:
 - [`varianten/themen-projekte.md`](varianten/themen-projekte.md) — Journal-, Recherche-, Konzeptordner ohne Code
 
 Neue Variantendatei anlegen, wenn ein Projekttyp wiederkehrend entsteht — nie das Meta-README mit Projektdetails zumüllen.
+
+---
+
+## 8. Subprojekte — der rekursive Blueprint
+
+**Kernidee:** vmv ist rekursiv. Jedes vmv-Projekt kann Subprojekte (Teilprojekte) gebären — und diese können wieder neue gebären. So arbeiten große Kontexte kleinteilig, mit eigenen Projektleitern, Rollen und Berechtigungen je Teilprojekt.
+
+### Die Startzone `sub/`
+- Jedes Projekt kann ein Unterverzeichnis `sub/` als **Startzone** reservieren. Solange noch kein Subprojekt initialisiert ist, bleibt sie **leer** — sie ist ein Samenkorn-Verzeichnis, kein Inhaltsordner.
+- Wird in `sub/` ein neues Projekt initiiert, ist es ein **vollwertiges, eigenständiges vmv-Projekt**: eigenes Gerüst, eigene `VERSIONEN.json`, eigener Adopt-Level, eigener Backup-Pfad (eigenes Remote). Es startet frisch beim Blueprint (Konzept-Version aus dem vmv-Repo) — nicht als Abkömmling mit gemergter Historie.
+- **Das Elternprojekt trackt nie die Dateien des Kindes.** Im Eltern-Repo bleibt `sub/` leer (Inhalte werden ignoriert); das Subprojekt hat sein eigenes Repo/Backup.
+- Vom Eltern aus bleibt pro Subprojekt genau ein **Pointer** im `INDEX.md`: Einzeiler + Pfad + wer leitet.
+
+### Berechtigungen je Subprojekt
+- Jedes Subprojekt definiert **selbst** seine Berechtigungen: Adopt-Level, welche Agents was dürfen, wer Änderungen freigibt (`AI_CONTEXT.md` / `AGENTS_SUBSESSIONS.md` des Kindes).
+- Das Elternprojekt setzt keine Regeln ins Kind hinein (Ownership-Prinzip §2.1); es entscheidet nur, **dass** und **wo** gebootet wird.
+
+### Namen statt Zahlen in großen Strukturen
+- Die klassische SemVer-Idee (`1.2.1`) bleibt je Projekt **intern** — gepflegt vom jeweiligen Projektleiter in dessen `VERSIONEN.json`.
+- In großen Projektstrukturen wird über Subprojekte **nicht numerisch, sondern by Name** referenziert: Projektnamen/Teil-Projektnamen sind die sichtbare Einheit (Rolle, Zuständigkeit, Freigabe). Nummern sind Implementationsdetail, Namen sind Orientierung.
+
+### Regeln zum Nachziehen (Update-Wizard)
+1. `sub/` nie mit Inhalten füllen, nie ins Eltern-Repo committen.
+2. Initialisierung eines Subprojekts immer als eigene Blueprint-Init (Wizard, §6) — nie per Kopieren eines Eltern-Unterordners.
+3. Eltern-`INDEX.md` hält pro Subprojekt genau einen Pointeintrag; mehr nicht.

@@ -1,8 +1,15 @@
 {
   "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.4",
+  "konzept_version": "0.0.5",
   "stand": "2026-12-06",
   "historie": [
+    {
+      "datum": "2026-12-06",
+      "was": "konzept_version",
+      "von": "0.0.4",
+      "zu": "0.0.5",
+      "aenderung": "§8 Subprojekte (rekursiver Blueprint): leere Startzone sub/, eigenständige vmv-Projekte mit eigenen Berechtigungen, Namens-Referenzierung statt Nummern in großen Strukturen; README-Intro: vmv als Transitions-Konzept"
+    },
     {
       "datum": "2026-12-06",
       "was": "konzept_version",
