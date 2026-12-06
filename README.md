@@ -1,8 +1,9 @@
+<!-- vmv 0.0.2 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
-> Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar.
+> Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
 
-**Status:** Konzeptversion **0.0.1** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.2** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -51,6 +52,7 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
 3. **Statuszeilen mit Datum** in Feature Requests: `Status: Umgesetzt (JJJJ-MM-TT)` / `Zurückgestellt (Entscheidung …)`.
 4. **Keine Secrets in Markdown** — `KNOWLEDGE.md` nennt Standorte, nie Werte.
 5. **Nur verschieben, nie löschen.**
+6. **MD-Header:** Jedes Markdown-Dokument trägt ganz oben einen kleinen Kommentar-Header mit Sichtbarkeit — `<!-- vmv … · öffentlich (im git) -->` oder `<!-- vmv … · privat (gitignoret) -->`. So erkennt man beim Anschauen sofort, ob die Datei öffentlich ist bzw. ob man sich um ihr Backup kümmern muss.
 
 ---
 

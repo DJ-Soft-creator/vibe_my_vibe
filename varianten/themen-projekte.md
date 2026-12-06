@@ -1,3 +1,4 @@
+<!-- vmv 0.0.2 #vmv · öffentlich (im git) · Backup: git-remote -->
 # Variante: Themen-/Journal-Projekte
 
 > Ausprägung für Wissens-, Recherche- und Konzeptordner ohne Code (z. B. Journaling-Support, Film-Watchlisten, Recherche-Archive). Meta-Regeln: [../README.md](../README.md).
