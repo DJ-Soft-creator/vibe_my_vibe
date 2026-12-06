@@ -1,8 +1,15 @@
 {
   "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.5",
+  "konzept_version": "0.0.6",
   "stand": "2026-12-06",
   "historie": [
+    {
+      "datum": "2026-12-06",
+      "was": "konzept_version",
+      "von": "0.0.5",
+      "zu": "0.0.6",
+      "aenderung": "Konventions-Regel 8: Push-Gate — menschliche Sichtprüfung aller Änderungen vor jedem öffentlichen Push (pre-push-Hook, Force-Push-Warnung, Agenten nur nach Chat-Freigabe)"
+    },
     {
       "datum": "2026-12-06",
       "was": "konzept_version",
