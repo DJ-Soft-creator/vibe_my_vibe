@@ -1,4 +1,4 @@
-<!-- vmv 0.0.2 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.3 #vmv · öffentlich (im git) · Backup: git-remote -->
 # Variante: Entwicklungsprojekte
 
 > Ausprägung des Meta-Konzepts für Codeprojekte (Repo, Build, Tests, Deployment). Meta-Regeln: [../README.md](../README.md).

@@ -1,8 +1,15 @@
 {
   "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.2",
+  "konzept_version": "0.0.3",
   "stand": "2026-12-06",
   "historie": [
+    {
+      "datum": "2026-12-06",
+      "was": "konzept_version",
+      "von": "0.0.2",
+      "zu": "0.0.3",
+      "aenderung": "Abschnitt Arbeitsweise: Themes einstufen, erster Impuls beibehalten, Erledigtes mit User-Bestätigung in archive/"
+    },
     {
       "datum": "2026-12-06",
       "was": "konzept_version",

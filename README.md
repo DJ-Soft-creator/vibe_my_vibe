@@ -1,9 +1,9 @@
-<!-- vmv 0.0.2 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.3 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
 > Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
 
-**Status:** Konzeptversion **0.0.2** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.3** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -56,7 +56,14 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
 
 ---
 
-## 3. Legacy-Kompatibilität: Adopt-Level
+## 3. Arbeitsweise
+
+- Gespräche/Themen werden **eingekreist**: der Agent gibt erste Impulse, menschliche Gedanken fließen vom User zurück, der erste Impuls soll erhalten bleiben (kein kompletter Reset pro Runde) jedoch immer mit den Antworten des Users angepasst werden.
+- Umgang mit Erledigtem/Abgeschlossenen Themen (dazu gehören auch abgeschlossene Chat-Sessions, erledigte Recherchen, abgearbeitete Todos): diese können dann ins `archive/` — immer mit Bestätigung vom User!
+
+---
+
+## 4. Legacy-Kompatibilität: Adopt-Level
 
 Bestehende (Legacy-)Projekte müssen nicht sofort vollständig werden. Das Konzept definiert Stufen — ein Projekt kann jederzeit eine Stufe höher gehen, **rückwärts nie**:
 
@@ -73,7 +80,7 @@ Bestehende (Legacy-)Projekte müssen nicht sofort vollständig werden. Das Konze
 
 ---
 
-## 4. `VERSIONEN.json` — der Versionsvertrag
+## 5. `VERSIONEN.json` — der Versionsvertrag
 
 ```json
 {
@@ -92,7 +99,7 @@ Zwei Versionsebenen: das **Projekt selbst** und das angewandte **vibe_my_vibe-Ko
 
 ---
 
-## 5. Update-Fluss (der „Wizard")
+## 6. Update-Fluss (der „Wizard")
 
 Wenn ein Projekt ein Konzept-Update einsaugen soll, sagt der Mensch nur:
 
@@ -109,7 +116,7 @@ Dasselbe Schema trägt auch neuere Anforderungen ein (z. B. gesetzliche Vorgaben
 
 ---
 
-## 6. Unterausprägungen (Varianten)
+## 7. Unterausprägungen (Varianten)
 
 Das Meta-Konzept bleibt generisch; Projekttypen erhalten eigene Ausprägungen:
 
