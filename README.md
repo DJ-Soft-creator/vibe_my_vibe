@@ -1,9 +1,9 @@
-<!-- vmv 0.0.3 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.4 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
 > Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
 
-**Status:** Konzeptversion **0.0.3** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.4** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -53,6 +53,11 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
 4. **Keine Secrets in Markdown** — `KNOWLEDGE.md` nennt Standorte, nie Werte.
 5. **Nur verschieben, nie löschen.**
 6. **MD-Header:** Jedes Markdown-Dokument trägt ganz oben einen kleinen Kommentar-Header mit Sichtbarkeit — `<!-- vmv … · öffentlich (im git) -->` oder `<!-- vmv … · privat (gitignoret) -->`. So erkennt man beim Anschauen sofort, ob die Datei öffentlich ist bzw. ob man sich um ihr Backup kümmern muss.
+7. **Git-Identität & Datenschutz:** Keine persönlichen Daten (echte E-Mail, Hostname, Nachname) in Commits oder Repos — auch nicht in der Historie. Deshalb:
+   - **Global-Identität setzen:** Jede Maschine MUSS eine datenschutzfreundliche `user.name`/`user.email` global konfigurieren (GitHub-noreply-Formel `<id+user@users.noreply.github.com>`). Ohne explizite Konfiguration fällt Git auf den System-User zurück (`benutzer@rechner.hostdomain`) und leakst Hostname/Netzwerkname ins Öffentliche.
+   - **Privacy-Hook als Safety-Net:** Globaler Pre-Commit-Hook (z. B. via `core.hooksPath`), der Commit-Identität und gestagedte Inhalte auf private Muster prüft und Commits verweigert.
+   - **Server-Seite absichern:** GitHub „Keep my email addresses private" + „Block command line pushes that expose my email" aktivieren — deckt auch umgehende Hooks ab.
+   - **History-Rewrite** (z. B. `git filter-branch`) + Force-Push, falls trotzdem persönliche Daten published wurden; Reflog/`refs/original`/`gc --prune=now` vergessen nicht.
 
 ---
 

@@ -1,4 +1,4 @@
-<!-- vmv 0.0.3 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.4 #vmv · öffentlich (im git) · Backup: git-remote -->
 # Variante: Entwicklungsprojekte
 
 > Ausprägung des Meta-Konzepts für Codeprojekte (Repo, Build, Tests, Deployment). Meta-Regeln: [../README.md](../README.md).
@@ -12,6 +12,11 @@
 ## Qualität 
 
 - Build-/Test-Arbeitsregeln: vor jedem Build Update müssen alle Tests durchlaufen. Tests sollten deterministisch laufen und nur das Ergbenis durch ein LLM Analysiert werden. Während neue Features gebaut werden, sollen Tests geziehlt zur Kontrolle genutzt werden - am Ende eines jeden Features soll aber auch überlegt werden, ob jeder in der Entwlicklung erstellte Test weiterhin notwendig ist
+
+## Git-Privacy (Meta-Regel 7)
+- Globale Git-Identität = GitHub-noreply-Formel, nie System-User/Hostname.
+- Privacy-Hook (Pre-Commit) global via `core.hooksPath` aktivieren.
+- GitHub: „Keep my email addresses private" + „Block command line pushes that expose my email".
 
 ## Deployment-Wissen
 - Wohin und wie deployt wird (Host, Container, Registry) steht in `KNOWLEDGE.md` (gitignoret) — nie im README.

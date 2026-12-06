@@ -1,8 +1,15 @@
 {
   "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.3",
+  "konzept_version": "0.0.4",
   "stand": "2026-12-06",
   "historie": [
+    {
+      "datum": "2026-12-06",
+      "was": "konzept_version",
+      "von": "0.0.3",
+      "zu": "0.0.4",
+      "aenderung": "Konventions-Regel 7: Git-Identität & Datenschutz (noreply-Global-Identität, Privacy-Hook, GitHub-Push-Block, History-Rewrite)"
+    },
     {
       "datum": "2026-12-06",
       "was": "konzept_version",
