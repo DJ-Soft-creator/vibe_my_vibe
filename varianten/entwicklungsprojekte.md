@@ -5,13 +5,17 @@
 
 ## Zusätzlich zum Standard-Gerüst
 - `README.md` ist **erwartet** (Menschen-Fokus: Setup, Start, Beitrag-Richtlinien).
-- `docs/tickets/` ist der einzige Aufgabenort; Build-/Test-Arbeitsregeln stehen in der jeweiligen FR-Datei.
-- `ACT/` empfohlen für Regel-Tasks: Security-Inspection, Tech-Debt-Tracking, Dependency-Updates.
-- Optional Doku-Drift-Check: Test, der Struktur-Doku gegen den Code prüft (z. B. „jede Module in Doku oder Test scheitert").
+- `docs/tickets/` ist der einzige Aufgabenort; Details zu größeren Feature Requests stehen in der jeweiligen FR-Datei.
+- `ACT/` -> Ist der Betriebs-modus empfohlen für Regel-Tasks: Security-Inspection, Tech-Debt-Tracking, Dependency-Updates. Keine Entwicklung im klassischen Sinne.
+    - Doku-Drift-Check: Test, der Struktur-Doku gegen den Code prüft (z. B. „jede Module in Doku oder Test scheitert") optional.
+
+## Qualität 
+
+- Build-/Test-Arbeitsregeln: vor jedem Build Update müssen alle Tests durchlaufen. Tests sollten deterministisch laufen und nur das Ergbenis durch ein LLM Analysiert werden. Während neue Features gebaut werden, sollen Tests geziehlt zur Kontrolle genutzt werden - am Ende eines jeden Features soll aber auch überlegt werden, ob jeder in der Entwlicklung erstellte Test weiterhin notwendig ist
 
 ## Deployment-Wissen
-- Wohin deployt wird (Host, Container, Registry) steht in `KNOWLEDGE.md` (gitignoret) — nie im README.
-- `AGENTS_SUBSESSIONS.md` enthält die Run-Anweisungen für Betriebs-Aufgaben (Deploy-Runs, Inspection-Runs).
+- Wohin und wie deployt wird (Host, Container, Registry) steht in `KNOWLEDGE.md` (gitignoret) — nie im README.
+- `AGENTS_SUBSESSIONS.md` enthält die Run-Anweisungen für jegliche agentische Aktionen (z.b.: Deploy-Runs, Inspection-Runs).
 
 ## Versionierung
 - `projekt_version` in `VERSIONEN.json` folgt dem Release-Cycle des Projekts; jede Release-Eintragung mit Datum und Kurzbeschreibung in `historie`.
