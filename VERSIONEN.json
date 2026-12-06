@@ -1,0 +1,14 @@
+{
+  "konzept": "vibe_my_vibe",
+  "konzept_version": "0.0.1",
+  "stand": "2026-12-06",
+  "historie": [
+    {
+      "datum": "2026-12-06",
+      "was": "konzept_version",
+      "von": "0.0.0",
+      "zu": "0.0.1",
+      "aenderung": "Initiale Veröffentlichung: Projekt-Gerüst, Konventions-Regeln, Adopt-Level 0–3, VERSIONEN.json-Vertrag, Update-Wizard, Varianten-Gliederung"
+    }
+  ]
+}

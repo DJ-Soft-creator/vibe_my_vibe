@@ -1,0 +1,8 @@
+# Lokales/privates — nie ins öffentliche Repo
+KNOWLEDGE.md
+AGENTS_SUBSESSIONS.md
+PROJECT.md
+docs/tickets/inbox/
+
+*.sync-conflict-*
+*.lock
