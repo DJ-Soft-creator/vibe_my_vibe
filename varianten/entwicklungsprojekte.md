@@ -13,10 +13,12 @@
 
 - Build-/Test-Arbeitsregeln: vor jedem Build Update müssen alle Tests durchlaufen. Tests sollten deterministisch laufen und nur das Ergbenis durch ein LLM Analysiert werden. Während neue Features gebaut werden, sollen Tests geziehlt zur Kontrolle genutzt werden - am Ende eines jeden Features soll aber auch überlegt werden, ob jeder in der Entwlicklung erstellte Test weiterhin notwendig ist
 
-## Git-Privacy (Meta-Regel 7)
+## Git-Privacy & Sicherheit (Meta-Regeln 7–9)
 - Globale Git-Identität = GitHub-noreply-Formel, nie System-User/Hostname.
 - Privacy-Hook (Pre-Commit) global via `core.hooksPath` aktivieren.
 - GitHub: „Keep my email addresses private" + „Block command line pushes that expose my email".
+- **Push nur deterministisch über `vmv-push`** (Push-Gate-Regel 8): Vorschau → Bestätigung → `--force-with-lease` → Verifikation.
+- **SHA-256-Empfehlung (Regel 9):** Repo-Format lokal und Remote prüfen (`git rev-parse --show-object-format`); bei Abweichung vor dem ersten Push konvertieren.
 
 ## Deployment-Wissen
 - Wohin und wie deployt wird (Host, Container, Registry) steht in `KNOWLEDGE.md` (gitignoret) — nie im README.

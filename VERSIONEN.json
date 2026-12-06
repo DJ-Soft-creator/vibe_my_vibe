@@ -1,8 +1,15 @@
 {
   "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.6",
+  "konzept_version": "0.0.7",
   "stand": "2026-12-06",
   "historie": [
+    {
+      "datum": "2026-12-06",
+      "was": "konzept_version",
+      "von": "0.0.6",
+      "zu": "0.0.7",
+      "aenderung": "Regel 8: Push deterministisch über vmv-push-Script (Vorschau, Bestätigung, force-with-lease, Verifikation); neue Regel 9: SHA-256-Objektformat als Security-Empfehlung"
+    },
     {
       "datum": "2026-12-06",
       "was": "konzept_version",

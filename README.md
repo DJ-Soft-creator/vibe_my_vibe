@@ -1,11 +1,11 @@
-<!-- vmv 0.0.6 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.7 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
 > Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
 >
 > **vmv ist ein Transitions-Konzept:** Menschen, die bisher nichts mit Entwicklung zu tun hatten, können mit KI entwickeln. Die entstandenen Projekte sollen sicher sein — und so gebaut, dass sie sowohl für Menschen als auch für KIs selbst gut und einfach verständlich bleiben.
 
-**Status:** Konzeptversion **0.0.6** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.7** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -62,11 +62,13 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
    - **Global-Identität setzen:** Jede Maschine MUSS eine datenschutzfreundliche `user.name`/`user.email` global konfigurieren (GitHub-noreply-Formel `<id+user@users.noreply.github.com>`). Ohne explizite Konfiguration fällt Git auf den System-User zurück (`benutzer@rechner.hostdomain`) und leakst Hostname/Netzwerkname ins Öffentliche.
    - **Privacy-Hook als Safety-Net:** Globaler Pre-Commit-Hook (z. B. via `core.hooksPath`), der Commit-Identität und gestagedte Inhalte auf private Muster prüft und Commits verweigert.
    - **Server-Seite absichern:** GitHub „Keep my email addresses private" + „Block command line pushes that expose my email" aktivieren — deckt auch umgehende Hooks ab.
-   - **History-Rewrite** (z. B. `git filter-branch`) + Force-Push, falls trotzdem persönliche Daten published wurden; Reflog/`refs/original`/`gc --prune=now` vergessen nicht.
-8. **Push-Gate (menschliche Sichtprüfung vor Öffentlichkeit):** Keine Änderung erreicht einen öffentlichen Remote ohne menschliche Durchsicht. Ein globaler Pre-Push-Hook zeigt alle Commits und Datei-Änderungen, die zum Remote gelangen, und verlangt ausdrückliche Bestätigung:
-   - Im Terminal: `git push` fragt nach „ja" — erst dann geht etwas raus.
-   - Nicht-interaktiv (Agenten): nur nach expliziter Chat-Freigabe des Menschen; das Bestätigungs-Flag darf **niemals** auf eigene Setzung hin gesetzt werden.
-   - Force-Pushes (Historien-Überschreibung) werden im Gate zusätzlich hervorgehoben.
+   - **History-Rewrite** (z. B. `git filter-branch`) + Force-Push, falls trotzdem persönliche Daten published wurden; Reflog/`refs/original`/`gc --prune=now` vergessen nicht. Beim Rewrite immer auch die **Commit-Nachrichten und Dateiinhalte** auf private Muster prüfen (`git log -p | grep`).
+8. **Push-Gate (menschliche Sichtprüfung vor Öffentlichkeit):** Keine Änderung erreicht einen öffentlichen Remote ohne menschliche Durchsicht. Der Push läuft deterministisch über das Script **`vmv-push`** (global installiert), das immer gleich abläuft: Sauberkeits-Check → Vorschau aller Commits + Datei-Änderungen → Bestätigung → `--force-with-lease`-Push → Verifikation des Remote-Stands.
+   - Im Terminal: `vmv-push` fragt nach „ja" — erst dann geht etwas raus.
+   - Nicht-interaktiv (Agenten): nur mit `vmv-push --confirmed` nach expliziter Chat-Freigabe des Menschen; das Flag darf **niemals** auf eigene Setzung hin gesetzt werden.
+   - Zusätzlich greift ein globaler Pre-Push-Hook als zweite Linie (zeigt Änderungen, verweigert ohne Bestätigung; Force-Pushes werden hervorgehoben).
+   - Blindes `git push --force` ist tabu; `--force-with-lease` ist der einzige erlaubte Überschreib-Pfad.
+9. **SHA-256-Objektformat (Security-Empfehlung):** Repos — lokal wie Remote — sollen das SHA-256-Hashformat nutzen (GitHub: bei Repo-Erstellung wählbar). Stärkerer Kollisions-/Manipulationsschutz als SHA-1. Wichtig: lokales und Remote-Format **müssen übereinstimmen**, sonst verweigert Git den Push („mismatched algorithms"). Prüfung: `git rev-parse --show-object-format` (lokal) und beim ersten Push die Server-Ankündigung `object-format=…`. Weicht das Format ab, Repo vor dem ersten Push konvertieren (frische `git init --object-format=sha256` + Historie via fast-export/import).
 
 ---
 
