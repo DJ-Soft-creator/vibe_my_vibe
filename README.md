@@ -1,11 +1,11 @@
-<!-- vmv 0.0.10 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.11 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
 > Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
 >
 > **vmv ist ein Transitions-Konzept:** Menschen, die bisher nichts mit Entwicklung zu tun hatten, können mit KI entwickeln. Die entstandenen Projekte sollen sicher sein — und so gebaut, dass sie sowohl für Menschen als auch für KIs selbst gut und einfach verständlich bleiben.
 
-**Status:** Konzeptversion **0.0.10** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.11** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -70,6 +70,7 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
    - Nicht-interaktiv (Agenten): nur mit `vmv-push --confirmed` nach expliziter Chat-Freigabe des Menschen; das Flag darf **niemals** auf eigene Setzung hin gesetzt werden.
    - Zusätzlich greift ein globaler Pre-Push-Hook als zweite Linie (zeigt Änderungen, verweigert ohne Bestätigung; Force-Pushes werden hervorgehoben).
    - Blindes `git push --force` ist tabu; `--force-with-lease` ist der einzige erlaubte Überschreib-Pfad.
+   - **Hinweis:** `vmv-push` ist das eigene Push-Script des vmv-Autors. Es ist Standardbegleiter und Beispiel — jedes Projekt darf es individuell ableiten und an seine Umgebung anpassen. Verbindlich ist der deterministische, menschlich freigegebene Push-Weg, nicht dieses eine Script.
 9. **SHA-256-Objektformat (Security-Empfehlung):** Repos — lokal wie Remote — sollen das SHA-256-Hashformat nutzen (GitHub: bei Repo-Erstellung wählbar). Stärkerer Kollisions-/Manipulationsschutz als SHA-1. Wichtig: lokales und Remote-Format **müssen übereinstimmen**, sonst verweigert Git den Push („mismatched algorithms"). Prüfung: `git rev-parse --show-object-format` (lokal) und beim ersten Push die Server-Ankündigung `object-format=…`. Weicht das Format ab, Repo vor dem ersten Push konvertieren (frische `git init --object-format=sha256` + Historie via fast-export/import).
 10. **Entscheidungs-Records (ADR):** Gewichtete Entscheidungen werden als eigene Datei in `docs/adr/NNNN-titel.md` festgehalten — nicht nur für Entwicklung, sondern für **alle** Projektarten (Struktur-, Rechts-, Privacy-, Workflow-Entscheidungen). Abgrenzung zum Decision Log in `AI_CONTEXT.md`: dort steht der **Einzeiler + Link**, die ADR trägt Kontext und Begründung (Ownership-Prinzip: die ADR ist besitzendes Dokument der Entscheidung). **Wann eine ADR:** die Entscheidung ist schwer umkehrbar, betrifft mehrere Bereiche/Dateien oder wird von künftigen Menschen/Agenten vermutlich hinterfragt. **Lebenszyklus:** eine akzeptierte ADR wird nie editiert oder gelöscht — Änderungen erfolgen durch eine neue ADR, die die alte als `superseded` vermerkt (vgl. Regel 5). Die Numbersierung ist lückenlos fortlaufend; der nächste freie Index steht als Einzeiler in `docs/adr/INDEX.md` (wird bei der ersten ADR angelegt).
 
@@ -82,7 +83,7 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
     - **Datum:** JJJJ-MM-TT
 
     ## Kontext
-    Welchelage, Problem, Randbedingungen — warum musste entschieden werden?
+    Ausgangslage, Problem, Randbedingungen — warum musste entschieden werden?
 
     ## Entscheidung
     Was wurde entschieden (1–3 Sätze, in aktiver Sprache: „Wir entscheiden uns für …").
@@ -192,3 +193,23 @@ Neue Variantendatei anlegen, wenn ein Projekttyp wiederkehrend entsteht — nie 
 1. `sub/` nie mit Inhalten füllen, nie ins Eltern-Repo committen.
 2. Initialisierung eines Subprojekts immer als eigene Blueprint-Init (Wizard, §6) — nie per Kopieren eines Eltern-Unterordners.
 3. Eltern-`INDEX.md` hält pro Subprojekt genau einen Pointeintrag; mehr nicht.
+
+---
+
+## 9. Mini-Glossar (für Nicht-IT-Leser)
+
+| Begriff | Bedeutung |
+|---|---|
+| **vmv** | Kurztitel für vibe_my_vibe — dieses Meta-Konzept |
+| **Gerüst / Blueprint** | Die Standard-Datei- und Ordnerstruktur, die jedes vmv-Projekt bekommt |
+| **Adopt-Level** | Stufe (0–3), wie vollständig ein Projekt dem vmv-Gerüst folgt |
+| **ADR** | Architektur-/Entscheidungs-Record: kurze Datei mit einer wichtigen Entscheidung inkl. Begründung |
+| **Decision Log** | Tabelle in `AI_CONTEXT.md` — eine Zeile je Entscheidung, verlinkt auf die ADR |
+| **Wizard** | Geführter Prozess (Init oder Update), der ein Projekt Schritt für Schritt auf vmv bringt |
+| **Agent / KI-Agent** | Software, die Aufgaben selbstständig mit KI ausführt |
+| **Harness** | Die Ebene, auf der ein KI-Agent läuft (Tools, Rechte, Sessions) — z. B. Pi |
+| **Frontier-Modell** | Aktuell stärktes verfügbares KI-Modell; teurer, für Reviews („Notar") eingesetzt |
+| **Notar** | Belegender Nachweis statt Behauptung — signierte Commits, Prüfprotokolle, Archive |
+| **Baustein** | Einzeln übernehmbarer Teil des Konzepts (B1–B7 agentische Entwicklung, S1–S7 Sicherheit) |
+| **Release Candidate / Teilabschluss** | Abgeschlossener Entwicklungsschritt, signalisiert als Version `x.100.x` / `x.200.x`; öffentlich freigegeben nach allen internen QS- und externen Security-Prüfungen |
+| **vmv-push** | Eigenes Script des vmv-Autors für sicheren Git-Push mit menschlicher Freigabe (individuell ableitbar) |

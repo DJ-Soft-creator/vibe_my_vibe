@@ -1,8 +1,11 @@
 {
-  "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.10",
+  "projekt": "vibe_my_vibe",
+  "projekt_version": "0.0.11",
+  "vibe_my_vibe_konzept": "0.0.11",
+  "adopt_level": "full",
   "stand": "2026-12-12",
   "historie": [
+    { "datum": "2026-12-12", "was": "konzept_version", "von": "0.0.10", "zu": "0.0.11", "aenderung": "QM-Konzept verankert (ADR 0003): KI erstellt den Großteil der Tests, Mensch macht E2E und gibt Feedback; rote Tests und Review-Befunde sind menschliche Entscheidungen; Exit-Kriterien als Agent-Vorschlag + Mensch-Entscheidung; DoD = öffentlich freigegebener Entwicklungsschritt (Signalisierung x.100.x/x.200.x nach allen internen QS- und externen Security-Prüfungen); Solo-Projekte bleiben auf main; Doku-Sync + Feature-Dokumentation je Version; Standard-Inspection-Checkliste; Mini-Glossar (README §9); vmv-push als individuell ableitbares Script verankert; VERSIONEN.json an README-§5-Schema angeglichen" },
     {
       "datum": "2026-12-12",
       "was": "konzept_version",

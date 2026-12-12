@@ -1,4 +1,4 @@
-<!-- vmv 0.0.4 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.11 #vmv · öffentlich (im git) · Backup: git-remote -->
 # Variante: Entwicklungsprojekte
 
 > Ausprägung des Meta-Konzepts für Codeprojekte (Repo, Build, Tests, Deployment). Meta-Regeln: [../README.md](../README.md).
@@ -7,11 +7,19 @@
 - `README.md` ist **erwartet** (Menschen-Fokus: Setup, Start, Beitrag-Richtlinien).
 - `docs/tickets/` ist der einzige Aufgabenort; Details zu größeren Feature Requests stehen in der jeweiligen FR-Datei.
 - `ACT/` -> Ist der Betriebs-modus empfohlen für Regel-Tasks: Security-Inspection, Tech-Debt-Tracking, Dependency-Updates. Keine Entwicklung im klassischen Sinne.
-    - Doku-Drift-Check: Test, der Struktur-Doku gegen den Code prüft (z. B. „jede Module in Doku oder Test scheitert") optional.
+    - Doku-Drift-Check (optional): ein Test, der die Struktur-Doku gegen den Code prüft und scheitert, wenn ein Modul weder in der Doku noch in einem Test vorkommt.
+    - **Standard-Inspection-Checkliste (vmv-verankert):** Dependencies aktuell? Keine Secrets im Repo? Logs/Last unauffällig (S5)? Tests grün, Doku synchron? Offene Tickets geprüft? — Ergebnis als Run-Protokoll archiviert.
 
-## Qualität 
+## Qualität
 
-- Build-/Test-Arbeitsregeln: vor jedem Build Update müssen alle Tests durchlaufen. Tests sollten deterministisch laufen und nur das Ergbenis durch ein LLM Analysiert werden. Während neue Features gebaut werden, sollen Tests geziehlt zur Kontrolle genutzt werden - am Ende eines jeden Features soll aber auch überlegt werden, ob jeder in der Entwlicklung erstellte Test weiterhin notwendig ist
+- **Build-/Test-Arbeitsregeln:** vor jedem Build/Update müssen alle Tests durchlaufen. Tests laufen deterministisch; nur das Ergebnis wird durch ein LLM analysiert. Während neue Features gebaut werden, dienen Tests gezielt zur Kontrolle — am Ende eines jeden Features wird geprüft, ob jeder erstellte Test weiterhin notwendig ist.
+- **Test-Verteilung:** Der Großteil der Tests (Unit/Integration) wird von KI-Agents erstellt und gepflegt. End-to-End-Tests macht der Mensch und gibt sein Feedback zurück.
+- **Rot-Regel:** Wird ein Test rot, ist das immer eine Rückfrage an den Menschen (mit Push-/Stand-Info). Der Mensch entscheidet, wie weitergegangen wird.
+- **Review-Rückführung:** Befunde aus Reviews (z. B. B5 Stufe 2) werden nicht automatisch zu Tickets — ob und was daraus ein Task wird, entscheidet der Mensch.
+- **Exit-Kriterien:** Der Agent macht Vorschlag, der Mensch entscheidet — gleiches Muster wie das Push-Gate.
+- **Definition of Done / Teilabschlüsse:** „Erledigt" heißt: vollständiger Release Candidate, der in einen E2E-Test gehen kann. Abgeschlossene Entwicklungsschritte werden als Versionen `x.100.x` oder `x.200.x` signalisiert. Ein solcher Abschluss ist erst **öffentlich freigegeben**, wenn er alle Entwicklungs-Prüfungen durchlaufen hat — die internen QS-Schritte (Tests, Notar, Review) und die externen Security-Prüfungen (Validierungsladder B5, Stufe 3 bei Bedarf).
+- **Branching:** Solange ein Projekt von einer Person allein geführt wird, läuft alles direkt auf `main` (kein Branch-/PR-Overhead).
+- **Doku-Sync:** Die Doku läuft mit den aktuellen Features synchron. Zusätzlich wird jede Feature-Entwicklung als eigene Dokumentation festgehalten, damit historisch nachvollziehbar bleibt, welche Änderungen in welcher Version umgesetzt wurden.
 
 ## Git-Privacy & Sicherheit (Meta-Regeln 7–9)
 - Globale Git-Identität = GitHub-noreply-Formel, nie System-User/Hostname.
