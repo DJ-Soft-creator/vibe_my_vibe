@@ -1,8 +1,15 @@
 {
   "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.9",
+  "konzept_version": "0.0.10",
   "stand": "2026-12-12",
   "historie": [
+    {
+      "datum": "2026-12-12",
+      "was": "konzept_version",
+      "von": "0.0.9",
+      "zu": "0.0.10",
+      "aenderung": "Neue Variante varianten/ai-security-umgebung.md (Bausteine S1-S7: Netz-Segmentierung, verschluesselte Host-Verbindungen, Firewall nach Demand, deterministische Aktions-Tools mit Human in the Loop, Monitoring/Log-Analyse, ganzheitliche sichere Entwicklungsumgebung, optionale Potential-Pruefung); oeffentlicher Unterabschnitt 'Publizieren mit eigener Identitaet' (P1 digitaler Zwilling/Sprache, P2 Benchmark-Veroeffentlichung); zweite Init-Wizard-Frage; B7 als Kurzeintrag auf S7 fuehrend; ADR 0002"
+    },
     {
       "datum": "2026-12-12",
       "was": "konzept_version",

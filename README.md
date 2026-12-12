@@ -1,11 +1,11 @@
-<!-- vmv 0.0.9 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.10 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
 > Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
 >
 > **vmv ist ein Transitions-Konzept:** Menschen, die bisher nichts mit Entwicklung zu tun hatten, können mit KI entwickeln. Die entstandenen Projekte sollen sicher sein — und so gebaut, dass sie sowohl für Menschen als auch für KIs selbst gut und einfach verständlich bleiben.
 
-**Status:** Konzeptversion **0.0.9** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.10** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -113,6 +113,7 @@ Bestehende (Legacy-)Projekte müssen nicht sofort vollständig werden. Das Konze
 
 **Adoptions-Regeln (Wizard-Verhalten):**
 - Der Init-Wizard fragt: **„Ist das ein Entwicklungsprojekt?"** — Entwicklungsprojekte bekommen zusätzlich die Entwicklungsversionen angeboten, dazu die agentischen Bausteine aus [varianten/agentische-entwicklung.md](varianten/agentische-entwicklung.md) (§7).
+- Der Init-Wizard fragt zusätzlich: **„Soll das Projekt agentisch mit KI-Agents arbeiten und/oder über ein eigenes Netz verfügen?"** — dann werden die Sicherheits-Bausteine aus [varianten/ai-security-umgebung.md](varianten/ai-security-umgebung.md) (S1–S7, inkl. optionalem Unterabschnitt „Publizieren mit eigener Identität") angeboten.
 - Vorhandene Dateien werden **niemals überschrieben oder umbenannt** — nur fehlende werden angelegt, Vorhandenes wird per Vorschlag übernommen.
 - Jede Stufe-Aufstockung schreibt eine Entscheidung ins Decision Log (`AI_CONTEXT.md`) und einen Eintrag in `VERSIONEN.json`.
 
@@ -163,6 +164,7 @@ Das Meta-Konzept bleibt generisch; Projekttypen erhalten eigene Ausprägungen:
 - [`varianten/entwicklungsprojekte.md`](varianten/entwicklungsprojekte.md) — Codeprojekte mit Repo/Build/Test
 - [`varianten/themen-projekte.md`](varianten/themen-projekte.md) — Journal-, Recherche-, Konzeptordner ohne Code
 - [varianten/agentische-entwicklung.md](varianten/agentische-entwicklung.md) — Entwicklungsprojekte mit agentischer KI-Entwicklung: Umgebung, Session-Profile, Notar-Struktur, Phasen, Validierung, Kosten (Bausteine B1–B7, selektiv)
+- [varianten/ai-security-umgebung.md](varianten/ai-security-umgebung.md) — AI-Security & abgesicherte Umgebung: Netz-Segmentierung, verschlüsselte Host-Verbindungen, Firewall nach Demand, deterministische Aktions-Tools, Monitoring, Potential-Prüfung (Bausteine S1–S7) + Öffentlicher Unterabschnitt „Publizieren mit eigener Identität" (selektiv)
 
 Neue Variantendatei anlegen, wenn ein Projekttyp wiederkehrend entsteht — nie das Meta-README mit Projektdetails zumüllen.
 

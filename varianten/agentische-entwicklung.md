@@ -78,6 +78,7 @@ Benchmark der **eigenen lokalen Entwicklungsumgebung**: Was ist mit einem bestim
 - Quelle: externe Reviews fremder Implementierungen (z. B. Claude-Code-Beurteilung einer Qwen-Implementierung), Journal-Erkenntnisse, eigene Prüfprotokolle (B3).
 - Ergebnis ist eine **Level-Erwartung** je Modell-/Harness-Kombination — Dokumentationsanspruch, kein Pflichtprozess.
 - Dient der Einordnung von B5: Wo steht die eigene Umgebung, wo ein externes frontier-Modell als Notar lohnt.
+- Vollständiger Kontext (Ablauf, A/B-Vergleich mit unabhängiger IT-Sec-Prüfung, Souveränitäts-Ziele): Siehe Potential-Prüfung **S7** in [ai-security-umgebung.md](ai-security-umgebung.md).
 
 ## Adopt-Regeln für diese Variante
 
