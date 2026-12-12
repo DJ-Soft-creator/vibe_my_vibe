@@ -1,8 +1,22 @@
 {
   "konzept": "vibe_my_vibe",
-  "konzept_version": "0.0.7",
-  "stand": "2026-12-06",
+  "konzept_version": "0.0.9",
+  "stand": "2026-12-12",
   "historie": [
+    {
+      "datum": "2026-12-12",
+      "was": "konzept_version",
+      "von": "0.0.8",
+      "zu": "0.0.9",
+      "aenderung": "Neue Variante varianten/agentische-entwicklung.md (Bausteine B1-B7: Entwicklungsumgebung, Session-Profile/Harness-Policy, Notar-Struktur, Phasenmodell, Validierungsladder, Kostenmodell, optionaler AI-Benchmark); Init-Wizard-Frage 'Ist das ein Entwicklungsprojekt?'; Verbesserungs-Modus fuer bestehende Projekte (README §6); ADR 0001; INDEX.md + AI_CONTEXT.md angelegt"
+    },
+    {
+      "datum": "2026-12-09",
+      "was": "konzept_version",
+      "von": "0.0.7",
+      "zu": "0.0.8",
+      "aenderung": "Konventions-Regel 10: Entscheidungs-Records (ADR) in docs/adr/ — für alle Projektarten; Decision Log (AI_CONTEXT.md) hält Einzeiler + Link, akzeptierte ADRs werden per neuer ADR superseded, nie editiert/gelöscht; ADR-Template in README"
+    },
     {
       "datum": "2026-12-06",
       "was": "konzept_version",

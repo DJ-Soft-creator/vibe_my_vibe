@@ -1,11 +1,11 @@
-<!-- vmv 0.0.7 #vmv · öffentlich (im git) · Backup: git-remote -->
+<!-- vmv 0.0.9 #vmv · öffentlich (im git) · Backup: git-remote -->
 # vibe_my_vibe
 
 > Meta-Konzept: ein festes, übertragbares Schema, mit dem Coding-Agents Projekte für Menschen aufsetzen — die selbst nicht in der IT sind. Sichere, effiziente, nachvollziehbare Projektarbeit, zertifizierbar. Kurzform: **vmv** (#vmv)
 >
 > **vmv ist ein Transitions-Konzept:** Menschen, die bisher nichts mit Entwicklung zu tun hatten, können mit KI entwickeln. Die entstandenen Projekte sollen sicher sein — und so gebaut, dass sie sowohl für Menschen als auch für KIs selbst gut und einfach verständlich bleiben.
 
-**Status:** Konzeptversion **0.0.7** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
+**Status:** Konzeptversion **0.0.9** · Dieses README ist die einzige verbindliche Konzeptquelle. Unterausprägungen liegen in [`varianten/`](varianten/).
 
 ---
 
@@ -16,7 +16,7 @@
 | Datei | Pflicht? | Git | Inhalt |
 |---|---|---|---|
 | `INDEX.md` | **MUSS** | ✅ | Kurzer Hub/Inhaltsverzeichnis, je Einzeiler. Große Projekte: nur auf Ordner/Teilbereiche verweisen, dort Unter-Indizes aufbauen |
-| `AI_CONTEXT.md` | Standard | ✅ | Projektinfos für AI-Agents: Invarianten, Fallstricke, **Decision Log** der projktmaßgebenden Entscheidungen |
+| `AI_CONTEXT.md` | Standard | ✅ | Projektinfos für AI-Agents: Invarianten, Fallstricke, **Decision Log** der projktmaßgebenden Entscheidungen (Einzeiler je Entscheidung, verlinkt auf ADRs in `docs/adr/` — siehe Regel 10) |
 | `KNOWLEDGE.md` | **MUSS** | ❌ gitignoret | Rein lokales Umgebungs-Wissen: Deployment-Host(s), Netzwerk-Standorte der Dienste, **Pfade** zu Zugangsdaten (nie die Werte selbst) |
 | `AGENTS_SUBSESSIONS.md` | Standard | ❌ gitignoret | Spezielle Anweisungen nur für agentische Spezialaufgaben (z. B. Sortier-Runs, Update-Runs) |
 | `VERSIONEN.json` | **MUSS** | ✅ | Versionsvertrag des Projekts (siehe §4) |
@@ -27,6 +27,8 @@
 
 ```
 docs/
+├── adr/                        ← Architektur-/Entscheidungs-Records (siehe Regel 10)
+│   └── NNNN-titel.md
 └── tickets/
     ├── TODOS-BACKLOG.md        ← EINE Datei: kurzfristige Overall-Tasks
     ├── feature-request_*.md    ← größere Aufgaben: detaillierte Aufgabenlisten,
@@ -69,6 +71,25 @@ Kein `projects/`-Unterordner unter `docs/`. Alles andere gehört in Unterordner 
    - Zusätzlich greift ein globaler Pre-Push-Hook als zweite Linie (zeigt Änderungen, verweigert ohne Bestätigung; Force-Pushes werden hervorgehoben).
    - Blindes `git push --force` ist tabu; `--force-with-lease` ist der einzige erlaubte Überschreib-Pfad.
 9. **SHA-256-Objektformat (Security-Empfehlung):** Repos — lokal wie Remote — sollen das SHA-256-Hashformat nutzen (GitHub: bei Repo-Erstellung wählbar). Stärkerer Kollisions-/Manipulationsschutz als SHA-1. Wichtig: lokales und Remote-Format **müssen übereinstimmen**, sonst verweigert Git den Push („mismatched algorithms"). Prüfung: `git rev-parse --show-object-format` (lokal) und beim ersten Push die Server-Ankündigung `object-format=…`. Weicht das Format ab, Repo vor dem ersten Push konvertieren (frische `git init --object-format=sha256` + Historie via fast-export/import).
+10. **Entscheidungs-Records (ADR):** Gewichtete Entscheidungen werden als eigene Datei in `docs/adr/NNNN-titel.md` festgehalten — nicht nur für Entwicklung, sondern für **alle** Projektarten (Struktur-, Rechts-, Privacy-, Workflow-Entscheidungen). Abgrenzung zum Decision Log in `AI_CONTEXT.md`: dort steht der **Einzeiler + Link**, die ADR trägt Kontext und Begründung (Ownership-Prinzip: die ADR ist besitzendes Dokument der Entscheidung). **Wann eine ADR:** die Entscheidung ist schwer umkehrbar, betrifft mehrere Bereiche/Dateien oder wird von künftigen Menschen/Agenten vermutlich hinterfragt. **Lebenszyklus:** eine akzeptierte ADR wird nie editiert oder gelöscht — Änderungen erfolgen durch eine neue ADR, die die alte als `superseded` vermerkt (vgl. Regel 5). Die Numbersierung ist lückenlos fortlaufend; der nächste freie Index steht als Einzeiler in `docs/adr/INDEX.md` (wird bei der ersten ADR angelegt).
+
+    **ADR-Template** (neue Datei `docs/adr/NNNN-titel.md`):
+    ```markdown
+    <!-- vmv JJJJ-MM-TT #vmv · öffentlich (im git) · Backup: git-remote -->
+    # NNNN — Titel der Entscheidung
+
+    - **Status:** vorgeschlagen | akzeptiert (JJJJ-MM-TT) | superseded durch NNNN
+    - **Datum:** JJJJ-MM-TT
+
+    ## Kontext
+    Welchelage, Problem, Randbedingungen — warum musste entschieden werden?
+
+    ## Entscheidung
+    Was wurde entschieden (1–3 Sätze, in aktiver Sprache: „Wir entscheiden uns für …").
+
+    ## Konsequenzen
+    Was wird dadurch einfacher, was erschwerter? Welche Alternativen wurden verworfen (warum)?
+    ```
 
 ---
 
@@ -91,6 +112,7 @@ Bestehende (Legacy-)Projekte müssen nicht sofort vollständig werden. Das Konze
 | **3 — full** | + `AGENTS_SUBSESSIONS.md`, `VERSIONEN.json`, optional `PLAN/`/`DO/`/`ACT/` | Langlaufende Entwicklungsprojekte, Team-/Agent-Betrieb |
 
 **Adoptions-Regeln (Wizard-Verhalten):**
+- Der Init-Wizard fragt: **„Ist das ein Entwicklungsprojekt?"** — Entwicklungsprojekte bekommen zusätzlich die Entwicklungsversionen angeboten, dazu die agentischen Bausteine aus [varianten/agentische-entwicklung.md](varianten/agentische-entwicklung.md) (§7).
 - Vorhandene Dateien werden **niemals überschrieben oder umbenannt** — nur fehlende werden angelegt, Vorhandenes wird per Vorschlag übernommen.
 - Jede Stufe-Aufstockung schreibt eine Entscheidung ins Decision Log (`AI_CONTEXT.md`) und einen Eintrag in `VERSIONEN.json`.
 
@@ -130,6 +152,8 @@ Dann läuft der Agent:
 
 Dasselbe Schema trägt auch neuere Anforderungen ein (z. B. gesetzliche Vorgaben): sie kommen als Konzept-Änderung ins Repo und fließen über denselben Wizard in bestehende Projekte.
 
+**Verbesserungs-Modus (bestehende Projekte):** Statt eines kompletten Update-Zugs kann ein bestehendes Projekt einzelne Verbesserungs-Bausteine aus diesem Repo übernehmen — jede als eigener Vorschlag (Kurzbeschreibung, Aufwand/Nutzen), der Projektleiter entscheidet **pro Baustein**. Kein Neuaufbau, kein Überschreiben (Adopt-Regeln). Beispiel: die agentischen Bausteine B1–B7 in [varianten/agentische-entwicklung.md](varianten/agentische-entwicklung.md).
+
 ---
 
 ## 7. Unterausprägungen (Varianten)
@@ -138,6 +162,7 @@ Das Meta-Konzept bleibt generisch; Projekttypen erhalten eigene Ausprägungen:
 
 - [`varianten/entwicklungsprojekte.md`](varianten/entwicklungsprojekte.md) — Codeprojekte mit Repo/Build/Test
 - [`varianten/themen-projekte.md`](varianten/themen-projekte.md) — Journal-, Recherche-, Konzeptordner ohne Code
+- [varianten/agentische-entwicklung.md](varianten/agentische-entwicklung.md) — Entwicklungsprojekte mit agentischer KI-Entwicklung: Umgebung, Session-Profile, Notar-Struktur, Phasen, Validierung, Kosten (Bausteine B1–B7, selektiv)
 
 Neue Variantendatei anlegen, wenn ein Projekttyp wiederkehrend entsteht — nie das Meta-README mit Projektdetails zumüllen.
 

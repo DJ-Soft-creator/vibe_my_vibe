@@ -26,3 +26,7 @@
 
 ## Versionierung
 - `projekt_version` in `VERSIONEN.json` folgt dem Release-Cycle des Projekts; jede Release-Eintragung mit Datum und Kurzbeschreibung in `historie`.
+
+## Agentische Entwicklung
+
+Für Entwicklungsprojekte, die **agentisch mit KI-Agents** entwickelt werden, gibt es die Baustein-Ausprägung [agentische-entwicklung.md](agentische-entwicklung.md) (B1–B7: Entwicklungsumgebung, Session-Profile, Notar-Struktur, Phasenmodell, Validierungsladder, Kostenmodell, optionaler AI-Benchmark). Der Init-Wizard fragt „Ist das ein Entwicklungsprojekt?" und bietet dann beide Varianten an. Übernahme in bestehende Projekte über den Verbesserungs-Modus (Meta-README §6) — selektiv je Baustein.
